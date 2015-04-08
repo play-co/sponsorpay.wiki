@@ -60,7 +60,9 @@ The `arccode` section should look like this:
 
 
 
-## Integration Diff (config only - follow the instructions for adding the necessary files)
+## Integration Diff
+This a diff of the UnityAds changes from v2.0.0 of the plugin. Note - this is config only - follow the instructions for adding the necessary files.
+
 ~~~
 diff --git a/android/config.json b/android/config.json
 index 4a4f5ef..be770a7 100644
