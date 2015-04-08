@@ -36,3 +36,25 @@ Download the UnityAds SDK (unity-ads.jar) and the Fyber-UnityAds mediation SDK (
 		android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
 		android:hardwareAccelerated="true" />
 ~~~
+
+
+## iOS
+
+Download the UnityAds SDK (UnityAds.framework, UnityAds.bundle) and the Fyber-UnityAds mediation SDK (Fyber_UnityAds_Mediation_2.4.3) and place them in the ios folder of the module.
+
+#### ios/config.json
+- Add each of the mediation files to the `arccode` list. If it does not exist, add it. 
+The `arccode` section should look like this:
+~~~
+"arccode": [
+    "Fyber_UnityAds_Mediation_2.4.3/SPUnityAdsNetwork.h",
+    "Fyber_UnityAds_Mediation_2.4.3/SPUnityAdsNetwork.m",
+    "Fyber_UnityAds_Mediation_2.4.3/SPUnityAdsRewardedVideoAdapter.h",
+    "Fyber_UnityAds_Mediation_2.4.3/SPUnityAdsRewardedVideoAdapter.m"
+]
+~~~
+
+- Add `UnityAds.bundle` to the `resources` list.
+- Add `CoreMedia` to the `frameworks` list.
+- Add `UnityAds.framework` to the `frameworks` list.
+
