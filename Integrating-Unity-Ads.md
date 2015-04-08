@@ -58,3 +58,78 @@ The `arccode` section should look like this:
 - Add `CoreMedia` to the `frameworks` list.
 - Add `UnityAds.framework` to the `frameworks` list.
 
+
+
+## Integration Diff (config only - follow the instructions for adding the necessary files)
+~~~
+diff --git a/android/config.json b/android/config.json
+index 4a4f5ef..be770a7 100644
+--- a/android/config.json
++++ b/android/config.json
+@@ -8,7 +8,9 @@
+ 	],
+ 	"libraries": [],
+ 	"jars": [
+-		"sponsorpay-android-sdk.jar"
++		"sponsorpay-android-sdk.jar",
++		"fyber-mediation-unityads-2.2.6.jar",
++		"unity-ads.jar"
+ 	],
+ 	"injectionXML": "manifest.xml",
+ 	"injectionXSL": "manifest.xsl"
+diff --git a/android/manifest.xml b/android/manifest.xml
+index bc0c2cc..8dae25f 100644
+--- a/android/manifest.xml
++++ b/android/manifest.xml
+@@ -5,6 +5,9 @@
+ 	<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+ 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+ 
++	<!--UnityAds-->
++	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
++
+ <!--END_PLUGINS_MANIFEST-->
+ <!--START_PLUGINS_APPLICATION-->
+ 	<!--SponsorPay-->
+@@ -26,4 +29,11 @@
+ 		android:configChanges="screenSize|orientation"
+ 		android:name="com.sponsorpay.publisher.mbe.SPBrandEngageActivity"
+ 		android:hardwareAccelerated="true"/>
++
++	<!--UnityAds-->
++	 <activity android:name="com.unity3d.ads.android.view.UnityAdsFullscreenActivity"
++		android:configChanges=
++		"fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
++		android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
++		android:hardwareAccelerated="true" />
+ <!--END_PLUGINS_APPLICATION-->
+diff --git a/ios/config.json b/ios/config.json
+index c2933fd..e9b655e 100644
+--- a/ios/config.json
++++ b/ios/config.json
+@@ -45,15 +45,22 @@
+ 		"sponsorpay-sdk-lib/SponsorPaySDK.h"
+ 	],
+ 	"arccode": [
++		"Fyber_UnityAds_Mediation_2.4.3/SPUnityAdsNetwork.h",
++		"Fyber_UnityAds_Mediation_2.4.3/SPUnityAdsNetwork.m",
++		"Fyber_UnityAds_Mediation_2.4.3/SPUnityAdsRewardedVideoAdapter.h",
++		"Fyber_UnityAds_Mediation_2.4.3/SPUnityAdsRewardedVideoAdapter.m"
+ 	],
+ 	"resources": [
+-		"sponsorpay-sdk-lib/libSponsorPaySDK-7.1.0.a"
++		"sponsorpay-sdk-lib/libSponsorPaySDK-7.1.0.a",
++		"UnityAds.bundle"
+ 	],
+ 	"frameworks": [
+ 		"AdSupport",
+ 		"CoreLocation",
++		"CoreMedia",
+ 		"CoreTelephony",
+ 		"MediaPlayer",
+-		"sponsorpay-sdk-lib/libSponsorPaySDK-7.1.0.a"
++		"sponsorpay-sdk-lib/libSponsorPaySDK-7.1.0.a",
++		"UnityAds.framework"
+ 	]
+ }
+~~~
