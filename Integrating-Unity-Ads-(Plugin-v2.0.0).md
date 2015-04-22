@@ -1,5 +1,7 @@
+> NOTE: this is for version of the plugin (2.x) that do not support auto-configuration. Starting in version 3.0.0 you no longer need to go through this process.
+
 #Unity Ads
-Updated 2015-04-08
+Updated 2015-04-20
 
 - Fyber SDK v7.1.0
 - UnityAds SDK v1.3.10
